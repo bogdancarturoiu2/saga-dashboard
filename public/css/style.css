@@ -541,9 +541,17 @@ td.num.negative { color: var(--bad-ink); font-weight: 600; }
 .firm-dot { border-radius: 50%; background: var(--grid); }
 .firm-item-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .firm-list-empty { margin: 4px 10px; font-size: 0.82rem; }
-/* The menu stays one column on its own; only the firm list scrolls. */
-.sidebar { overflow-y: hidden; }
-@media (max-height: 640px) { .sidebar { overflow-y: auto; } .firm-list { overflow: visible; } }
+/* v3.10 – when the menu does not fit (a small screen, or a firm's pages listed
+   above the firms), the whole menu scrolls, so the search box and every firm
+   stay reachable; with room to spare, only the firm list scrolls. */
+/* overflow-x: once one axis scrolls, the other would too; the firm section is
+   wider than the menu on purpose (negative margins), so it must not scroll sideways. */
+.sidebar { overflow-y: auto; overflow-x: hidden; }
+.nav-firms { min-height: 240px; }
+/* One column no wider than the list: by default the column grows to the
+   longest firm name and the list scrolls sideways; this way long names end in "…". */
+.firm-list { grid-template-columns: minmax(0, 1fr); }
+@media (max-height: 640px) { .firm-list { overflow: visible; } }
 @media (max-width: 900px) { .nav-firms { display: none; } }
 
 /* v3.9 – dashboard: firm counts as filters, richer firm table */

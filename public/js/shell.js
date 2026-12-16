@@ -99,7 +99,8 @@ export async function mountShell({ firm = null, active } = {}) {
 }
 
 // Every firm under the menu, in its own scrolling box: with 90 firms the menu
-// above must stay put. A link keeps the page you are on, like the search.
+// above stays put (when the menu fits; otherwise the whole menu scrolls, see
+// style.css v3.10). A link keeps the page you are on, like the search.
 function firmListOf(firms, current, here) {
   const target = current ? here : '/firm.html';
   const items = firms.map((f) => {
@@ -128,7 +129,16 @@ function firmListOf(firms, current, here) {
       a.title = `${f.name || f.code}: ${text}`;
     }
   }).catch(() => {});
-  current && setTimeout(() => list.querySelector('.active')?.scrollIntoView({ block: 'nearest' }));
+  // Brings the current firm into view by scrolling the list alone: scrollIntoView
+  // would also scroll the menu around it and hide the search box at the top.
+  current && setTimeout(() => {
+    const active = list.querySelector('.active');
+    if (!active) return;
+    const offset = active.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (offset < 0 || offset + active.offsetHeight > list.clientHeight) {
+      list.scrollTop += offset - (list.clientHeight - active.offsetHeight) / 2;
+    }
+  });
   return {
     node,
     filter(text) {
