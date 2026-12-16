@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmă – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <label>Luna analizată
+          <select id="month"></select>
+        </label>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Prezentare</h1>
+        <div id="badges" class="badges"></div>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <!-- Starts as grey placeholders (skeleton) so the page keeps its shape while loading. -->
+    <section id="health" class="card health" aria-label="Starea firmei">
+      <div class="skeleton" style="height: 64px"></div>
+    </section>
+
+    <details id="alerts-section" class="card alerts-box">
+      <summary><span id="alerts-summary">Alerte</span><span class="muted no-print">deschide / închide</span></summary>
+      <div id="alerts" class="alert-list"></div>
+    </details>
+
+    <section aria-labelledby="fav-title">
+      <div class="section-head">
+        <div>
+          <h2 id="fav-title">Pe scurt</h2>
+          <p id="fav-sub">Indicatorii tăi favoriți. Apasă steaua de la orice indicator ca să-l aduci aici.</p>
+        </div>
+      </div>
+      <div id="fav-tiles" class="tiles big">
+        <div class="card skeleton-tile"></div><div class="card skeleton-tile"></div>
+        <div class="card skeleton-tile"></div><div class="card skeleton-tile"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="pnl-title">
+        <div class="chart-head">
+          <div class="section-head" style="margin:0">
+            <div>
+              <h2 id="pnl-title">Venituri și cheltuieli</h2>
+              <p>Ultimele 12 luni, în lei. Treci cu mouse-ul peste o lună pentru detalii.</p>
+            </div>
+          </div>
+          <div class="legend">
+            <span style="--swatch: var(--series-1)">Venituri</span>
+            <span style="--swatch: var(--series-2)">Cheltuieli</span>
+          </div>
+          <button type="button" id="pnl-export" class="no-print">Excel</button>
+          <div class="segmented" role="group" aria-label="Mod de afișare">
+            <button type="button" id="view-chart" aria-pressed="true">Grafic</button>
+            <button type="button" id="view-table" aria-pressed="false">Tabel</button>
+          </div>
+        </div>
+        <div id="pnl"><div class="skeleton" style="height: 260px"></div></div>
+    </section>
+
+    <div class="overview-pair">
+        <section class="card side-card" aria-labelledby="cash-title">
+          <h2 id="cash-title">Bani în următoarele 90 de zile</h2>
+          <div id="cash-mini"><div class="skeleton" style="height: 120px"></div></div>
+        </section>
+        <section class="card side-card" aria-labelledby="tasks-title">
+          <h2 id="tasks-title">De făcut la această firmă</h2>
+          <div id="firm-tasks"><div class="skeleton" style="height: 80px"></div></div>
+        </section>
+    </div>
+
+    <section aria-labelledby="ind-title">
+      <div class="section-head">
+        <div>
+          <h2 id="ind-title">Toți indicatorii</h2>
+          <p>Valori la sfârșitul lunii alese, comparate cu aceeași lună de anul trecut. Apasă pe un nume ca să vezi ce înseamnă.</p>
+        </div>
+        <div class="segmented no-print" role="group" aria-label="Arată indicatorii" id="level-filter"></div>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="ind-table" id="ind-table">
+            <thead>
+              <tr>
+                <th class="star-col"><span class="visually-hidden">Favorit</span></th>
+                <th>Indicator</th>
+                <th class="num">Valoare</th>
+                <th class="num" id="prev-head">Anul trecut</th>
+                <th>Ultimele 12 luni</th>
+                <th>Stare</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="6"><div class="skeleton" style="height: 200px"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/firm.js"></script>
+</body>
+</html>

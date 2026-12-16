@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clienți și furnizori – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Parteneri">
+          <button type="button" data-kind="clients" aria-pressed="true">Clienți</button>
+          <button type="button" data-kind="suppliers" aria-pressed="false">Furnizori</button>
+        </div>
+        <span id="period"></span>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Clienți și furnizori</h1>
+        <p class="muted" style="margin:4px 0 0">Cu cine lucrează firma: cât a facturat fiecare în perioada aleasă, ce e de încasat sau de plătit și soldul din contabilitate.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="summary" class="stat-row" style="margin-bottom:16px"></div>
+
+    <div id="anaf-bar" class="card anaf-bar" hidden>
+      <div>
+        <strong>Verificare la ANAF</strong>
+        <p id="anaf-status" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="filters">
+        <label class="check"><input type="checkbox" id="anaf-only"> Doar cei cu probleme</label>
+        <button type="button" id="anaf-check" class="primary">Verifică la ANAF</button>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <label class="check"><input type="checkbox" id="active-only" checked> Doar cei cu documente în perioadă</label>
+        <div class="filters">
+          <label><span class="sr-only">Caută partener</span>
+            <input type="search" id="search" placeholder="Nume sau CUI…">
+          </label>
+          <button type="button" id="export">Excel</button>
+        </div>
+      </div>
+      <div id="table" class="table-wrap"></div>
+    </div>
+  </main>
+  <script type="module" src="/js/partners.js"></script>
+</body>
+</html>

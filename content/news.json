@@ -1,0 +1,91 @@
+{
+  "about": "Changes in tax and accounting rules, explained for the accountant. Newest first. Public information only (no client data), so this file is committed. Fields: id (unique, never reused), date (published), status: in-force | draft | app, title, summary, changes[], todo[], effective (optional), tags[], affects (optional: { dueDate } lists the firms with a declaration due that day), sources[{ title, url }].",
+  "news": [
+    {
+      "id": "2026-12-termen-21-decembrie",
+      "date": "2026-12-16",
+      "status": "in-force",
+      "title": "Termenul de 25 decembrie se mută pe 21 decembrie",
+      "summary": "Declarațiile și plățile cu termen obișnuit pe 25 se depun și se plătesc anul acesta până luni, 21 decembrie 2026.",
+      "effective": "2026-12-21",
+      "tags": ["Declarații", "Termene"],
+      "changes": [
+        "25 și 26 decembrie sunt sărbători legale, așa că obligațiile cu termen pe 25 decembrie se declară și se plătesc până pe 21 decembrie.",
+        "Sunt afectate declarațiile cu termen pe 25: D100, D112 și D300 pentru noiembrie (sau trimestrul încheiat), împreună cu plățile lor.",
+        "Declarațiile care au alt termen decât 25 ale lunii (de exemplu D406) nu se mută."
+      ],
+      "todo": [
+        "Pregătește declarațiile pentru noiembrie până vineri, 18 decembrie, ca să rămână timp pentru eventuale probleme la depunere.",
+        "Anunță clienții că plățile pentru impozite și contribuții trebuie făcute până pe 21 decembrie.",
+        "Vezi mai jos firmele tale care au declarații cu termen pe 21 decembrie."
+      ],
+      "affects": { "dueDate": "2026-12-21" },
+      "sources": [
+        { "title": "Financiarul: ANAF a fixat 21 decembrie pentru declarațiile cu termen pe 25", "url": "https://financiarul.ro/economie/anaf-a-fixat-21-decembrie-pentru-declaratiile-fiscale-cu-termen-obisnuit-pe-25/" },
+        { "title": "StartupCafe: firmele depun mai devreme în decembrie 2026", "url": "https://startupcafe.ro/firmele-trebuie-sa-depuna-mai-devreme-in-decembrie-2026-anumite-declaratii-fiscale-conform-calendarului-anaf-111237" },
+        { "title": "APSAP: termenul de 21 decembrie 2026", "url": "https://apsap.ro/aparitii-presa-apsap/termenul-de-21-decembrie-2026-declaratii-plati/" }
+      ]
+    },
+    {
+      "id": "2026-12-aplicatia-termene-reale",
+      "date": "2026-12-16",
+      "status": "app",
+      "title": "Aplicația arată acum termenele reale, nu 25 ale lunii",
+      "summary": "Saga păstrează mereu 25 ale lunii ca termen, chiar dacă e duminică sau sărbătoare. Aplicația mută acum termenul în ziua în care trebuie de fapt depusă declarația.",
+      "tags": ["Termene", "Aplicație"],
+      "changes": [
+        "Un termen care cade sâmbăta, duminica sau într-o zi de sărbătoare legală trece pe următoarea zi lucrătoare (de exemplu, 25 octombrie 2026 a fost duminică, deci termenul real a fost luni, 26).",
+        "Termenul de 25 decembrie devine 21 decembrie. Dacă 21 decembrie nu e zi lucrătoare, aplicația îl pune în ziua lucrătoare dinainte, ca să nu întârzii niciodată.",
+        "Regula se aplică peste tot: calendarul declarațiilor, lista „Azi”, cash-flow-ul și detaliile plăților."
+      ],
+      "todo": [
+        "Nimic de făcut. Dacă vezi un termen care ți se pare greșit, spune-ne ce regulă trebuie aplicată."
+      ],
+      "sources": []
+    },
+    {
+      "id": "2026-12-spv-nou",
+      "date": "2026-12-11",
+      "status": "in-force",
+      "title": "SPV nou: se intră pe spv.anaf.ro",
+      "summary": "ANAF a lansat un portal nou și o versiune nouă a Spațiului Privat Virtual, deocamdată ca versiune de test public. Adresa veche de autentificare nu se mai deschide.",
+      "effective": "2026-12-11",
+      "tags": ["SPV", "Declarații"],
+      "changes": [
+        "Noul SPV are adresa spv.anaf.ro. Pagina veche de autentificare, pfinternet.anaf.ro, nu se mai deschide.",
+        "Autentificarea se face, ca înainte, cu utilizator și parolă sau cu certificat digital. De pe anaf.ro se intră prin butonul „Autentificare”.",
+        "Unele aplicații din versiunea veche rămân deocamdată pe structura veche și vor fi mutate treptat.",
+        "Este o versiune de test: Ministerul Finanțelor avertizează că pot apărea erori, iar în 2027 vor veni ecrane și funcții noi."
+      ],
+      "todo": [
+        "Înlocuiește în browser adresa salvată (favorite) cu spv.anaf.ro.",
+        "Intră o dată în noul SPV cu certificatul, din timp, înainte de termenul din 21 decembrie, ca să nu descoperi o problemă în ultima zi.",
+        "Dacă ceva nu merge, păstrează o captură de ecran cu eroarea și data, pentru o eventuală sesizare la ANAF."
+      ],
+      "sources": [
+        { "title": "Economica.net: noile versiuni ale portalului ANAF și SPV, online pentru testare", "url": "https://www.economica.net/noile-versiuni-ale-portalului-anaf-si-spv-sunt-online-pentru-testarea-publicului-ministerul-finantelor_1004176.html" },
+        { "title": "GadgetReport: cum intri pe spv.anaf.ro", "url": "https://gadgetreport.ro/noul-spv-anaf-autentificare-recuperare-parola/" },
+        { "title": "Contera: unde s-au mutat SPV și registrele", "url": "https://contera.ro/blog/noul-portal-anaf" },
+        { "title": "StartupCafe: un expert contabil despre noul SPV", "url": "https://startupcafe.ro/expert-contabil-despre-noul-spv-al-anaf-momentul-lansarii-nu-prea-este-bun-in-decembrie-avem-un-termen-mai-scurt-pentru-depunerea-declaratiilor-111760" }
+      ]
+    },
+    {
+      "id": "2026-12-proiect-d101",
+      "date": "2026-12-09",
+      "status": "draft",
+      "title": "Proiect: se schimbă declarația de impozit pe profit (D101)",
+      "summary": "ANAF a pus în dezbatere un proiect de ordin care modifică Formularul 101 și declarația consolidată. Nu e încă în vigoare.",
+      "tags": ["Impozit pe profit", "Declarații"],
+      "changes": [
+        "Proiectul modifică modelul și instrucțiunile Formularului 101 (declarația anuală de impozit pe profit).",
+        "Fiind doar proiect, forma finală și data de la care se aplică pot fi altele."
+      ],
+      "todo": [
+        "Deocamdată nimic. Când ordinul apare în Monitorul Oficial, adăugăm aici ce s-a schimbat concret și de când."
+      ],
+      "sources": [
+        { "title": "DC Business: proiect ANAF, schimbări în declarațiile de impozit pe profit", "url": "https://www.dcbusiness.ro/proiect-anaf-schimbari-in-declaratiile-de-impozit-pe-profit-ale-firmelor_703350.html" }
+      ]
+    }
+  ]
+}

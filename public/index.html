@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="muted" style="margin:4px 0 0">Fiecare firmă, cu cifrele ei și cu ce e de făcut. Datele vin din backup-urile Saga C.</p>
+      </div>
+      <div class="filters">
+        <span id="import-status" class="muted" aria-live="polite"></span>
+        <button id="import" type="button" class="primary">Actualizează din Saga</button>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite">Se încarcă…</p>
+    <div id="news-banner"></div>
+
+    <!-- How many firms are in each situation; a click filters the table below. -->
+    <div id="filters" class="firm-filters" role="group" aria-label="Arată firmele">
+      <div class="card skeleton" style="height:92px"></div><div class="card skeleton" style="height:92px"></div>
+      <div class="card skeleton" style="height:92px"></div><div class="card skeleton" style="height:92px"></div>
+      <div class="card skeleton" style="height:92px"></div>
+    </div>
+
+    <section aria-labelledby="firms-title">
+      <div class="card table-card">
+        <div class="table-toolbar">
+          <div>
+            <h2 id="firms-title">Firmele</h2>
+            <p class="muted" id="firm-note">Fiecare firmă la ultima ei lună cu date, comparată cu aceleași luni de anul trecut.</p>
+          </div>
+          <div class="filters">
+            <label><span class="sr-only">Caută firmă</span>
+              <input type="search" id="search" placeholder="Caută după nume sau CUI…">
+            </label>
+            <span id="firm-count" class="muted"></span>
+          </div>
+        </div>
+        <div id="firms" class="table-wrap"><div class="skeleton" style="height:240px; margin:16px"></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="today-title">
+      <div class="section-head">
+        <div>
+          <h2 id="today-title">Azi</h2>
+          <p id="today-date">Ce e de făcut în toate firmele, cele urgente primele.</p>
+        </div>
+        <div class="filters">
+          <div id="today-levels" class="segmented" role="group" aria-label="Urgență"></div>
+          <label><span class="sr-only">Tip</span>
+            <select id="today-kind"></select>
+          </label>
+        </div>
+      </div>
+      <div id="today" class="card task-list" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="agenda-title">
+      <div class="section-head">
+        <div>
+          <h2 id="agenda-title">Calendarul declarațiilor</h2>
+          <p>Declarațiile care lipsesc din Saga și cele care urmează, pentru toate firmele, după termen.</p>
+        </div>
+      </div>
+      <div class="card table-card"><div id="agenda" class="table-wrap"></div></div>
+    </section>
+
+    <section aria-labelledby="imp-title">
+      <div class="section-head">
+        <div>
+          <h2 id="imp-title">Ultimele importuri</h2>
+          <p>Fiecare import citește cel mai nou backup Saga al firmei.</p>
+        </div>
+      </div>
+      <div class="card table-card"><div id="imports" class="table-wrap"></div></div>
+    </section>
+  </main>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jurnal de cumpărări & vânzări – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Jurnal">
+          <button type="button" id="tab-purchases" aria-pressed="true">Cumpărări</button>
+          <button type="button" id="tab-sales" aria-pressed="false">Vânzări</button>
+        </div>
+        <span id="period"></span>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Jurnal de cumpărări &amp; vânzări</h1>
+        <p class="muted" style="margin:4px 0 0">Documentele de cumpărare și vânzare din Saga, cu baza și TVA-ul pe fiecare cotă.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="summary" class="drawer-summary invoice-summary"></div>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <h2 id="journal-title" style="margin:0;font-size:1rem">Jurnal de cumpărări</h2>
+        <div class="filters">
+          <label><span class="sr-only">Caută document</span>
+            <input type="search" id="search" placeholder="Partener, CUI sau număr…">
+          </label>
+          <button type="button" id="export">Excel</button>
+        </div>
+      </div>
+      <div id="journal" class="table-wrap"></div>
+    </div>
+  </main>
+  <script type="module" src="/js/vat.js"></script>
+</body>
+</html>

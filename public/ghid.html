@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghid de utilizare – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Ghid de utilizare</h1>
+        <p class="muted" style="margin:4px 0 0">Ce arată fiecare pagină, cum se folosește și cum sunt calculate cifrele.
+          Linkurile „Deschide pagina →” duc la pagina respectivă pentru <strong id="guide-firm">prima firmă</strong>.</p>
+      </div>
+      <div class="filters no-print"><button id="print" type="button">Printează / PDF</button></div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="guide">
+      <nav class="guide-toc card no-print" aria-label="Cuprins">
+        <strong>Cuprins</strong>
+        <ol>
+          <li><a href="#pe-scurt">Pe scurt</a></li>
+          <li><a href="#rutina">Rutina zilnică și lunară</a></li>
+          <li><a href="#date">De unde vin datele</a></li>
+          <li><a href="#reguli">Aceleași reguli pentru toate firmele</a></li>
+          <li><a href="#citire">Cum se citește aplicația</a></li>
+          <li><a href="#news">Noutăți</a></li>
+          <li><a href="#pagini">Paginile, una câte una</a>
+            <ol>
+              <li><a href="#home">Dashboard</a></li>
+              <li><a href="#overview">Prezentare</a></li>
+              <li><a href="#pnl">Profit și pierdere</a></li>
+              <li><a href="#open-items">Scadențe</a></li>
+              <li><a href="#cash">Cash-flow estimat</a></li>
+              <li><a href="#partners">Clienți și furnizori</a></li>
+              <li><a href="#vat">Cumpărări &amp; vânzări</a></li>
+              <li><a href="#invoices">Facturi primite (SPV)</a></li>
+              <li><a href="#declarations">Declarații</a></li>
+              <li><a href="#close">Închiderea lunii</a></li>
+              <li><a href="#balance">Balanță și fișe</a></li>
+            </ol>
+          </li>
+          <li><a href="#indicatori">Indicatorii și pragurile lor</a></li>
+          <li><a href="#alerte">Alerte și lista „Azi”</a></li>
+          <li><a href="#termeni">Termeni explicați</a></li>
+          <li><a href="#limite">Ce nu știe aplicația</a></li>
+          <li><a href="#capturi">Capturile din ghid</a></li>
+        </ol>
+      </nav>
+
+      <article class="guide-body">
+
+<section id="pe-scurt" class="card guide-section">
+  <h2>Pe scurt</h2>
+  <p>Saga Dashboard citește contabilitatea din <strong>Saga C</strong> și o arată pe fiecare firmă: ce e de făcut azi,
+    cum stă firma (profit, bani, datorii), ce declarații urmează și ce greșeli ar trebui corectate înainte de închiderea lunii.</p>
+  <ul>
+    <li><strong>Nu modifică nimic în Saga.</strong> Citește doar copii ale bazelor de date, făcute din backup-urile Saga.
+      Orice corectură se face în Saga, ca de obicei; la următorul import aplicația o vede.</li>
+    <li><strong>Cifrele sunt verificate față de rapoartele Saga.</strong> Balanța, fișa de cont și profitul pe lună au fost comparate cu
+      rapoartele din Saga și sunt păstrate ca teste automate: dacă un calcul s-ar strica, testele ar semnala.</li>
+    <li><strong>Rulează doar pe calculatorul acesta.</strong> Aplicația nu e accesibilă din internet sau din rețea.</li>
+  </ul>
+  <figure data-shot="dashboard" data-caption="Dashboard: toate firmele într-un tabel, cu ce e de făcut."></figure>
+</section>
+
+<section id="rutina" class="card guide-section">
+  <h2>Rutina zilnică și lunară</h2>
+  <h3>În fiecare dimineață</h3>
+  <ol class="steps">
+    <li>Deschide <a data-page="/">Dashboard</a>. Lista <strong>Azi</strong> arată, pentru toate firmele, ce e urgent
+      (declarații depășite), ce e de făcut și ce e doar de urmărit.</li>
+    <li>Apasă pe un rând din „Azi”: te duce direct la pagina firmei unde se rezolvă.</li>
+    <li>Dacă datele par vechi, apasă <strong>Actualizează din Saga</strong> (sus, pe Dashboard). Importul ia ultimul backup al fiecărei firme.</li>
+  </ol>
+  <h3>Înainte de închiderea unei luni, la fiecare firmă</h3>
+  <ol class="steps">
+    <li><a data-page="/invoices.html">Facturi primite (SPV)</a>: sunt introduse în Saga toate facturile din SPV?</li>
+    <li><a data-page="/close.html">Închiderea lunii</a>: alege luna și treci prin controalele cu „De verificat” sau „Problemă”.
+      Apasă pe un cont ca să-i vezi fișa.</li>
+    <li>Corectează în Saga, fă backup, apasă <strong>Actualizează din Saga</strong> și verifică din nou.</li>
+    <li><a data-page="/declarations.html">Declarații</a>: după ce generezi D300, vezi dacă decontul se potrivește cu conturile.</li>
+  </ol>
+  <h3>Când vorbești cu clientul</h3>
+  <ol class="steps">
+    <li><a data-page="/firm.html">Prezentare</a> arată starea firmei pe o pagină; <strong>Printează / PDF</strong> o salvează.</li>
+    <li><a data-page="/pnl.html">Profit și pierdere</a> și <a data-page="/cash.html">Cash-flow estimat</a> răspund la „cum stăm?” și „avem bani luna viitoare?”.</li>
+    <li><a data-page="/open-items.html">Scadențe</a> arată cine întârzie cu plata, pe vechime.</li>
+  </ol>
+</section>
+
+<section id="date" class="card guide-section">
+  <h2>De unde vin datele</h2>
+  <ol class="steps">
+    <li>Saga salvează fiecare firmă în backup-uri (<code>C:\SAGA C.3.0\salv_bd\000X\*.zip</code>). Un backup conține toată contabilitatea firmei.</li>
+    <li>La import, aplicația ia <strong>cel mai nou backup</strong> al fiecărei firme, îl dezarhivează într-un folder separat
+      (<code>data-private</code>) și citește din copia aceea: note contabile, conturi, facturi, declarații generate.</li>
+    <li>Lista firmelor vine din Saga. O firmă ștearsă în Saga dispare și din aplicație la următorul import.</li>
+    <li>Facturile primite în SPV (e-Factura) sunt citite din folderul <code>C:\SAGA C.3.0\e-Factura</code>, unde le descarcă Saga.</li>
+    <li>Importul pornește din butonul <strong>Actualizează din Saga</strong> sau automat, noaptea, dacă e programat în Windows.</li>
+  </ol>
+  <div class="guide-note">
+    <strong>Important:</strong> aplicația vede contabilitatea <strong>la data ultimului backup</strong>. Ce ai introdus în Saga după backup nu apare.
+    Sus, pe fiecare pagină de firmă, eticheta <span class="pill good">Date până la …</span> arată ultima zi cu înregistrări; ține mouse-ul pe ea ca să vezi data backup-ului.
+    Dacă ultima înregistrare e mai veche de <span data-setting="staleAfterDays"></span> de zile, eticheta devine galbenă.
+  </div>
+</section>
+
+<section id="reguli" class="card guide-section">
+  <h2>Aceleași reguli pentru toate firmele</h2>
+  <p>Firmele sunt foarte diferite: comerț, servicii, cu sau fără TVA, lunar sau trimestrial, cu sau fără salariați.
+    Aplicația nu are setări pe firmă și nu are cod scris pentru o firmă anume. <strong>Ce se aplică fiecărei firme se deduce din contabilitatea ei:</strong></p>
+  <table class="guide-table">
+    <thead><tr><th>Ce trebuie să știe aplicația</th><th>Cum află</th></tr></thead>
+    <tbody>
+      <tr><td>Firma e plătitoare de TVA</td><td>Are înregistrări pe 4426 sau 4427. Câmpul „Plătitor TVA” din Saga nu e folosit: s-a dovedit că nu e completat la fel peste tot.</td></tr>
+      <tr><td>TVA lunar sau trimestrial</td><td>Din distanța dintre deconturile D300 generate în Saga (o lună sau trei).</td></tr>
+      <tr><td>Are salariați (D112)</td><td>Are în luna respectivă înregistrări pe 421 (salarii datorate).</td></tr>
+      <tr><td>Trebuie D100</td><td>Orice trimestru cu înregistrări.</td></tr>
+      <tr><td>Folosește casa</td><td>Are mișcări pe 531.</td></tr>
+      <tr><td>Vinde mărfuri</td><td>Are vânzări pe 707.</td></tr>
+      <tr><td>Închide luna în 121</td><td>Note care sting conturile 6 și 7 în 121 sau într-un analitic al lui (121.1 etc.).</td></tr>
+    </tbody>
+  </table>
+  <p>Când o regulă nu se aplică unei firme, controlul apare ca <strong>„Nu se aplică”</strong>, nu ca greșeală.
+    Dacă o firmă lucrează altfel decât presupune aplicația, se schimbă regula pentru toate firmele, nu se face o excepție.</p>
+</section>
+
+<section id="citire" class="card guide-section">
+  <h2>Cum se citește aplicația</h2>
+  <div class="guide-two">
+    <div>
+      <h3>Meniul din stânga</h3>
+      <ul>
+        <li><strong>Caută firma</strong>: scrie o parte din nume sau CUI (diacriticele nu contează). Tasta <kbd>/</kbd> mută cursorul direct în căutare.
+          Când schimbi firma, rămâi pe aceeași pagină (de exemplu, jurnalul de TVA al altei firme).</li>
+        <li><strong>Paginile firmei</strong>: numărul de lângă o pagină arată câte lucruri te așteaptă acolo (roșu = urgent).</li>
+        <li><strong>Firme</strong>: lista tuturor firmelor, cu starea fiecăreia (iconiță), filtrată de căutare.</li>
+      </ul>
+    </div>
+    <figure data-shot="menu" data-caption="Meniul unei firme." class="narrow"></figure>
+  </div>
+  <h3>Stările</h3>
+  <p>Fiecare stare are o iconiță <em>și</em> un cuvânt, ca să se înțeleagă și fără culori (și la printare alb-negru).</p>
+  <ul class="legend">
+    <li><span class="pill good" data-icon="good">În regulă</span> nimic de făcut.</li>
+    <li><span class="pill warning" data-icon="warning">De verificat</span> probabil o greșeală sau ceva neterminat; uită-te.</li>
+    <li><span class="pill bad" data-icon="bad">Problemă</span> sigur ceva greșit sau un termen depășit.</li>
+    <li><span class="pill unknown" data-icon="info">De știut</span> informație; poate fi normal la firma respectivă.</li>
+  </ul>
+  <h3>Butonul „?”</h3>
+  <p>Lângă termenii mai puțin evidenți e un mic <strong>?</strong>. Ține mouse-ul pe el sau apasă-l: apare explicația. Toate explicațiile sunt adunate și la <a href="#termeni">Termeni explicați</a>.</p>
+  <figure data-shot="help" data-caption="Explicația de la „Cel mai mic sold”, pe pagina Cash-flow estimat."></figure>
+  <h3>Lucruri care merg peste tot</h3>
+  <ul>
+    <li><strong>Click pe un cont</strong> (în balanță, la închiderea lunii, în profit și pierdere) deschide <strong>fișa contului</strong> chiar pe pagină. Se închide cu ✕ sau Esc.</li>
+    <li><strong>Excel</strong> descarcă tabelul așa cum îl vezi (cu filtrele alese), gata de deschis cu dublu-click; sumele sunt numere, se pot aduna.</li>
+    <li><strong>Printează / PDF</strong> tipărește pagina fără meniu; în fereastra de tipărire alege „Salvare ca PDF”.</li>
+    <li><strong>Perioada</strong> aleasă pe o pagină contabilă (balanță, jurnale, profit) se păstrează când treci la altă pagină contabilă.</li>
+    <li><strong>Tabelele se sortează</strong> apăsând pe titlul coloanei; încă o apăsare inversează ordinea.</li>
+    <li><strong>D / C</strong> după o sumă înseamnă sold debitor / creditor (ține mouse-ul pe literă).</li>
+  </ul>
+</section>
+
+<section id="news" class="card guide-section">
+  <div class="guide-head"><h2>Noutăți</h2><a class="open" data-page="/noutati.html">Deschide pagina →</a></div>
+  <p>Schimbările de legislație și de la ANAF (termene, formulare, SPV), explicate pe scurt. Când apare ceva necitit, meniul arată un număr lângă „Noutăți”, iar Dashboard-ul îl arată sus.</p>
+  <figure data-shot="news" data-caption="Pagina Noutăți."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Fiecare noutate spune <strong>ce s-a schimbat</strong>, <strong>de când</strong> și <strong>ce ai de făcut</strong>, cu linkuri la sursă.</li>
+    <li>Eticheta arată dacă e <strong>În vigoare</strong>, doar <strong>Proiect</strong> (încă nu se aplică) sau o schimbare <strong>În aplicație</strong>.</li>
+    <li>La o noutate despre un termen apar <strong>firmele tale</strong> care au declarații în ziua aceea, cu link la declarațiile lor.</li>
+    <li>Apasă <strong>Am citit</strong> ca să dispară din numărul de necitite. <strong>Doar necitite</strong> ascunde restul.</li>
+  </ul>
+  <h3>De unde vin noutățile</h3>
+  <p>Le scriem noi, din surse publice (ANAF, Ministerul Finanțelor, presa de specialitate), în fișierul <code>content/news.json</code> din aplicație.
+    ANAF are un flux automat de noutăți (RSS), dar în decembrie 2026, după mutarea pe portalul nou, era gol, așa că nu ne putem baza pe el.</p>
+  <h3>Termenele din aplicație</h3>
+  <p>Saga păstrează mereu 25 ale lunii ca termen. Aplicația arată termenul real: dacă 25 cade sâmbăta, duminica sau într-o zi de sărbătoare legală, trece pe următoarea zi lucrătoare;
+    termenul de 25 decembrie devine 21 decembrie (sau ziua lucrătoare dinainte). Sărbătorile, inclusiv Paștele și Rusaliile ortodoxe, sunt calculate pentru fiecare an.</p>
+</section>
+
+<h2 id="pagini" class="guide-part">Paginile, una câte una</h2>
+
+<section id="home" class="card guide-section">
+  <div class="guide-head"><h2>Dashboard</h2><a class="open" data-page="/">Deschide pagina →</a></div>
+  <p>Pagina de start: toate firmele și ce e de făcut în toate.</p>
+  <figure data-shot="dashboard-firms" data-caption="Tabelul firmelor, cu filtrele de deasupra."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li><strong>Cardurile de sus</strong> sunt filtre: Toate, Cu alerte, Pe pierdere, Date vechi (peste <span data-setting="staleAfterDays"></span> de zile), Declarații lipsă. Apasă unul ca să vezi doar firmele acelea.</li>
+    <li><strong>Tabelul firmelor</strong>: fiecare firmă la ultima ei lună cu date. Cifra de afaceri și profitul sunt de la 1 ianuarie, cu săgeata față de aceleași luni de anul trecut.
+      Linia mică arată vânzările pe ultimele 12 luni. Apasă pe o firmă ca să-i deschizi Prezentarea.</li>
+    <li><strong>Azi</strong>: sarcinile tuturor firmelor, grupate în Urgente, De făcut și De urmărit. Se pot filtra după tip.</li>
+    <li><strong>Calendarul declarațiilor</strong>: termenele următoare, la toate firmele.</li>
+    <li><strong>Ultimele importuri</strong>: când s-a citit fiecare firmă și din ce backup.</li>
+  </ul>
+  <figure data-shot="dashboard-today" data-caption="Lista „Azi”."></figure>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li>Fiecare firmă e arătată la <strong>luna ultimei înregistrări</strong>, nu la luna de azi: o firmă cu contabilitatea până în august e comparată pe ianuarie–august cu ianuarie–august anul trecut.</li>
+    <li>Nu se adună cifre între firme: fiecare firmă e separată.</li>
+    <li>Ce intră în „Azi” e explicat la <a href="#alerte">Alerte și lista „Azi”</a>.</li>
+  </ul>
+</section>
+
+<section id="overview" class="card guide-section">
+  <div class="guide-head"><h2>Prezentare</h2><a class="open" data-page="/firm.html">Deschide pagina →</a></div>
+  <p>Starea unei firme pe o singură pagină. Bună de printat pentru client.</p>
+  <figure data-shot="overview" data-caption="Prezentarea unei firme."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li><strong>Luna</strong> (sus, dreapta) alege la ce lună se calculează totul.</li>
+    <li><strong>Linia de stare</strong> spune pe scurt câte probleme are firma. <strong>Alerte</strong> se deschide cu un click.</li>
+    <li><strong>Pe scurt</strong>: indicatorii favoriți, cu valoarea de anul trecut. Apasă <strong>steaua</strong> de la orice indicator ca să-l aduci aici; alegerea se păstrează în acest browser.</li>
+    <li><strong>Venituri și cheltuieli</strong>: graficul pe luni (sau tabelul, cu butonul Tabel).</li>
+    <li><strong>Bani în următoarele 90 de zile</strong>: rezumatul din <a href="#cash">Cash-flow estimat</a>.</li>
+    <li><strong>Toți indicatorii</strong>: grupați, cu starea fiecăruia. Apasă pe numele unui indicator ca să vezi ce înseamnă.</li>
+  </ul>
+  <figure data-shot="overview-indicators" data-caption="Tabelul indicatorilor."></figure>
+  <h3>Cum se calculează</h3>
+  <p>Fiecare indicator are o formulă și praguri; lista completă e la <a href="#indicatori">Indicatorii și pragurile lor</a>.
+    Valoarea „anul trecut” e același indicator calculat la aceeași lună din anul trecut.</p>
+</section>
+
+<section id="pnl" class="card guide-section">
+  <div class="guide-head"><h2>Profit și pierdere</h2><a class="open" data-page="/pnl.html">Deschide pagina →</a></div>
+  <p>Veniturile și cheltuielile pe luni, cont cu cont, comparate cu anul trecut.</p>
+  <figure data-shot="pnl" data-caption="Profit și pierdere pe luni."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Alege <strong>Anul</strong>. Cardurile de sus compară lunile cu date din an cu aceleași luni de anul trecut.</li>
+    <li>Graficul arată rezultatul (profit sau pierdere) pe fiecare lună.</li>
+    <li>În tabel, apasă pe o grupă (de exemplu 60 – cheltuieli cu stocurile) ca să vezi conturile; <strong>Deschide toate grupele</strong> le arată pe toate. Click pe un cont deschide fișa lui.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li>Venituri = rulajul conturilor din clasa 7; cheltuieli = rulajul conturilor din clasa 6; rezultat = venituri − cheltuieli. Cifra de afaceri = conturile 70x.</li>
+    <li><strong>Notele de închidere în 121 nu sunt numărate</strong> (inclusiv închiderile pe analitice ca 121.1). Altfel, fiecare lună închisă ar ieși zero.</li>
+    <li>Grupele sunt primele două cifre ale contului (60, 61, 62 … 70, 75 …), ca în planul de conturi.</li>
+    <li>Verificat: pentru fiecare lună închisă, rezultatul e egal cu suma pe care Saga a trecut-o în 121.</li>
+  </ul>
+</section>
+
+<section id="open-items" class="card guide-section">
+  <div class="guide-head"><h2>Scadențe și restanțe</h2><a class="open" data-page="/open-items.html">Deschide pagina →</a></div>
+  <p>Facturile neîncasate de la clienți și neplătite la furnizori, pe vechime.</p>
+  <figure data-shot="open-items" data-caption="Scadențe: de încasat, pe vechime."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Sus alegi <strong>De încasat</strong> (clienți) sau <strong>De plătit</strong> (furnizori).</li>
+    <li>Cardurile de vechime (Nescadent, 1–30, 31–60, 61–90, peste 90 de zile) sunt și filtre: apasă unul ca să vezi doar facturile acelea.</li>
+    <li><strong>Pe parteneri</strong> adună pe client sau furnizor; <strong>Pe facturi</strong> arată fiecare factură. Click pe un partener îi arată facturile.</li>
+    <li>Perioada poate fi aleasă după data scadenței sau după data facturii.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li>„Neachitat” pe factură este cel din Saga (câmpul de rest de plată al facturii).</li>
+    <li>Vechimea = câte zile au trecut de la scadență până azi.</li>
+    <li>Suma pe factură e comparată cu soldul partenerului din contabilitate (analiticul lui de 4111 sau 401).
+      Dacă nu se potrivesc, pagina avertizează: de obicei înseamnă că plățile au fost înregistrate prin note contabile, fără legătură cu factura, și Saga crede că facturile sunt încă neachitate.</li>
+  </ul>
+</section>
+
+<section id="cash" class="card guide-section">
+  <div class="guide-head"><h2>Cash-flow estimat</h2><a class="open" data-page="/cash.html">Deschide pagina →</a></div>
+  <p>Câți bani ar fi în bancă și în casă în fiecare zi, dacă facturile se încasează și se plătesc la scadență. Răspunde la întrebarea „vom avea bani să plătim?”.</p>
+  <figure data-shot="cash" data-caption="Cash-flow estimat pe 90 de zile."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Alege orizontul: <strong>30, 60 sau 90 de zile</strong>.</li>
+    <li><strong>Cel mai mic sold</strong> e cifra cea mai importantă: dacă e pe minus, graficul arată ziua în care lipsesc bani.</li>
+    <li>Bifează <strong>Restanțele clienților se încasează azi</strong> dacă te aștepți ca restanțele să fie totuși plătite.</li>
+    <li>Tabelul „Ce intră și ce iese” arată fiecare încasare și plată, cu soldul după ea.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li><strong>Disponibil azi</strong> = soldul băncilor + soldul casei, la ultima înregistrare din Saga.
+      <ul>
+        <li><strong>Bănci</strong>: tot ce începe cu 512, adică 5121 cu toate analiticele lui (fiecare bancă are analiticul ei: 5121.1, 5121.2 …) și 5124 (valută, în lei).
+          Tot în grupa asta intră și 5125 (sume în curs de decontare), dacă firma îl folosește.</li>
+        <li><strong>Casa</strong>: tot ce începe cu 531, adică 5311 (lei) și 5314 (valută). 532 (timbre, tichete) nu e numărat.</li>
+        <li>Un cont nou de bancă deschis în Saga (de exemplu 5121.8) e luat automat, fără nicio setare.</li>
+      </ul></li>
+    <li><strong>Încasări așteptate</strong> = facturile clienților neîncasate, la data scadenței. Cele deja întârziate nu sunt numărate (poate nu se mai încasează), decât dacă bifezi opțiunea de mai sus.</li>
+    <li><strong>Plăți de făcut</strong> = facturile furnizorilor neplătite, la scadență (cele întârziate sunt puse azi: trebuiau plătite deja), plus impozitele din D100 și D112 generate în Saga, la termen.</li>
+    <li><strong>Nu sunt incluse</strong>: salariile și chiriile încă neînregistrate, TVA-ul de plată din D300 și taxele cu termen trecut (nu știm din Saga dacă au fost plătite).</li>
+    <li>Fiind bazat pe „neachitat” din Saga, are aceeași limită ca <a href="#open-items">Scadențe</a>: plățile fără legătură cu factura fac ca facturi deja plătite să apară de plătit.</li>
+  </ul>
+</section>
+
+<section id="partners" class="card guide-section">
+  <div class="guide-head"><h2>Clienți și furnizori</h2><a class="open" data-page="/partners.html">Deschide pagina →</a></div>
+  <p>Cu cine lucrează firma: cât a facturat fiecare partener în perioadă, ce e de încasat sau de plătit, și verificarea furnizorilor la ANAF.</p>
+  <figure data-shot="partners" data-caption="Clienți și furnizori."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Alege <strong>Clienți</strong> sau <strong>Furnizori</strong> și perioada.</li>
+    <li>La furnizori, <strong>Verifică la ANAF</strong> întreabă registrul public ANAF despre fiecare furnizor. Bifează <strong>Doar cei cu probleme</strong> ca să vezi doar ce trebuie urmărit.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li>Rulajul pe partener vine din jurnalele de cumpărări și vânzări; soldul vine din contul analitic al partenerului.</li>
+    <li>La ANAF se trimit <strong>doar CUI-urile furnizorilor</strong> (date publice). Răspunsul e păstrat pe calculator, așa că pagina nu așteaptă ANAF la fiecare deschidere.</li>
+    <li>Starea fiecărui furnizor e judecată <strong>la data ultimei lui facturi</strong>:
+      <em>Inactiv</em> cu facturi după data inactivării = problemă (TVA-ul nu e deductibil);
+      <em>Radiat</em> cu facturi după radiere = problemă;
+      <em>Neplătitor de TVA</em> dar cu TVA pe facturi = de verificat;
+      <em>TVA la încasare</em> = de știut (TVA-ul se deduce doar după plată).</li>
+  </ul>
+</section>
+
+<section id="vat" class="card guide-section">
+  <div class="guide-head"><h2>Cumpărări &amp; vânzări</h2><a class="open" data-page="/vat.html">Deschide pagina →</a></div>
+  <p>Jurnalele de cumpărări și de vânzări din Saga, document cu document, cu baza și TVA-ul pe fiecare cotă.</p>
+  <figure data-shot="vat" data-caption="Jurnalul de cumpărări."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Alege <strong>Cumpărări</strong> sau <strong>Vânzări</strong> și perioada; caută un document după număr sau partener.</li>
+    <li>Cardurile de sus dau totalurile: documente, TVA, TVA la încasare, fără TVA / scutit.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <p>Sunt exact documentele din jurnalele Saga ale perioadei. Totalurile au fost comparate cu jurnalul din Saga pe o lună reală.
+    Diferențele față de conturile 4426/4427 vin de obicei din TVA la încasare (4428) sau din TVA înregistrat prin note.</p>
+</section>
+
+<section id="invoices" class="card guide-section">
+  <div class="guide-head"><h2>Facturi primite (SPV)</h2><a class="open" data-page="/invoices.html">Deschide pagina →</a></div>
+  <p>Facturile primite prin e-Factura (SPV) și dacă fiecare apare în jurnalul de cumpărări din Saga.</p>
+  <figure data-shot="invoices" data-caption="Facturi primite în SPV."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Filtrează: <strong>Nu sunt în Saga</strong>, <strong>De introdus</strong>, <strong>De confirmat</strong>.</li>
+    <li>Butonul de pe rând deschide PDF-ul facturii într-o filă nouă.</li>
+  </ul>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li><span class="pill good">În Saga</span>: am găsit în jurnalul de cumpărări același furnizor (CUI) și același număr de factură. Se compară doar literele și cifrele: „DCD.10953” = „DCD 10953”.</li>
+    <li><span class="pill unknown">De confirmat</span>: același furnizor și număr fără zerourile din față, sau același furnizor și același total la cel mult <span data-setting="invoiceNearDays"></span> de zile distanță.</li>
+    <li><span class="pill unknown">De introdus</span>: factura e mai nouă decât ultima intrare din jurnalul de cumpărări; probabil încă nu ai ajuns la ea.</li>
+    <li><span class="pill warning">Nu e în Saga</span>: e mai veche decât ultima intrare și nu am găsit-o. Fie lipsește, fie a fost înregistrată altfel (de exemplu, direct printr-o notă contabilă), ceea ce aplicația nu poate deosebi.</li>
+  </ul>
+</section>
+
+<section id="declarations" class="card guide-section">
+  <div class="guide-head"><h2>Declarații</h2><a class="open" data-page="/declarations.html">Deschide pagina →</a></div>
+  <p>Ce declarații trebuie depuse în ultimele 12 luni, care sunt generate în Saga și dacă decontul de TVA se potrivește cu contabilitatea.</p>
+  <figure data-shot="declarations" data-caption="Calendarul declarațiilor unei firme."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Tabelul de sus: fiecare D100, D112 și D300 cu termenul, suma de plată (din Saga) și starea. Click pe sumă pentru detalii.</li>
+    <li>Tabelul <strong>Decontul de TVA (D300) față de contabilitate</strong>: fiecare D300 generat, rând cu rând față de conturi. <strong>Cu diferențe</strong> arată doar ce nu se potrivește.</li>
+  </ul>
+  <figure data-shot="vat-returns" data-caption="D300 comparat cu conturile."></figure>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li><strong>Ce declarații trebuie</strong>: D112 pentru fiecare lună cu salarii (421), D300 pentru fiecare perioadă cu TVA (4426/4427), D100 pentru fiecare trimestru cu înregistrări. Termenul pornește de la cel din Saga (sau 25 ale lunii următoare, dacă lipsește) și e mutat pe ziua reală: vezi <a href="#news">Termenele din aplicație</a>.</li>
+    <li><strong>Stări</strong>: <em>Generată în Saga</em> = există în Saga; <em>Lipsește din Saga</em> = termenul a trecut și nu e generată (dacă a fost depusă din alt program, ignoră); <em>De pregătit</em> = termenul nu a venit.</li>
+    <li><strong>D300 față de conturi</strong>: TVA colectată din D300 = rulajul creditor 4427; TVA deductibilă = rulajul debitor 4426; de plată = 4423; de recuperat = 4424, pe aceeași perioadă.
+      Diferențele de până la <span data-setting-lei="vatTolerance"></span> sunt rotunjiri (D300 are doar lei întregi). Rândurile din D300 sunt recunoscute după denumire, nu după număr, pentru că numerotarea s-a schimbat în 2026.</li>
+    <li>Jurnalele de TVA sunt arătate ca a doua părere, dar <strong>conturile decid</strong>: ele conțin și TVA-ul devenit exigibil la încasare (4428 → 4427) și corecturile prin note.</li>
+  </ul>
+</section>
+
+<section id="close" class="card guide-section">
+  <div class="guide-head"><h2>Închiderea lunii</h2><a class="open" data-page="/close.html">Deschide pagina →</a></div>
+  <p>Greșelile căutate de obicei de mână înainte de închiderea unei luni, verificate automat. Fiecare control spune ce a găsit și arată conturile implicate; click pe un cont pentru fișa lui.</p>
+  <figure data-shot="close" data-caption="Închiderea lunii."></figure>
+  <h3>Controalele și cum sunt calculate</h3>
+  <table class="guide-table">
+    <thead><tr><th>Control</th><th>Ce verifică</th><th>Când semnalează</th></tr></thead>
+    <tbody>
+      <tr><td>Închiderea lunii (121)</td><td>Dacă veniturile și cheltuielile lunii sunt închise în 121 (sau într-un analitic al lui).</td><td>De verificat: luna are venituri sau cheltuieli, dar nicio notă de închidere.</td></tr>
+      <tr><td>Regularizarea TVA (4426 / 4427)</td><td>La sfârșitul perioadei de TVA, 4426 și 4427 trebuie să fie zero (trecute în 4423 / 4424).</td><td>De verificat: rămâne sold. La firmele trimestriale se verifică doar la final de trimestru.</td></tr>
+      <tr><td>Decontul de TVA (D300) față de contabilitate</td><td>Comparația de pe pagina <a href="#declarations">Declarații</a>, pentru perioada care se termină în luna aleasă.</td><td>De verificat: un rând diferă cu mai mult de <span data-setting-lei="vatTolerance"></span>.</td></tr>
+      <tr><td>Descărcarea de gestiune (707 / 607)</td><td>Dacă mărfurile vândute (707) au și costul înregistrat (607).</td><td>De verificat: vânzări de mărfuri fără 607 în lună.</td></tr>
+      <tr><td>Salarii și contribuții</td><td>Dacă salariile (641) au contribuțiile (431, 436) și impozitul (444).</td><td>Problemă: salarii fără contribuții. De verificat: luna nu are salarii, deși în ultimele <span data-setting="salaryLookback"></span> luni a avut.</td></tr>
+      <tr><td>Casa (531)</td><td>Soldul casei în fiecare zi a lunii.</td><td>Problemă: casa a fost pe minus într-o zi (plăți înregistrate înaintea încasărilor).</td></tr>
+      <tr><td>Stocuri negative</td><td>Fiecare cont de stoc (clasa 3), la nivel de cont sintetic.</td><td>Problemă: stoc cu sold creditor mai mare de <span data-setting-lei="closeTolerance"></span>.</td></tr>
+      <tr><td>Bănci cu sold negativ</td><td>Fiecare cont de bancă (analitic de 512).</td><td>De verificat: sold creditor (poate fi descoperit de cont aprobat).</td></tr>
+      <tr><td>Conturi de clarificat (473, 581)</td><td>Sume în curs de clarificare și viramente interne.</td><td>De verificat: sold rămas peste <span data-setting-lei="closeTolerance"></span>.</td></tr>
+      <tr><td>Furnizori cu sold debitor</td><td>Furnizori plătiți mai mult decât au facturat.</td><td>De știut: avans, plată dublă sau factură neintrodusă.</td></tr>
+      <tr><td>Clienți cu sold creditor</td><td>Clienți care au plătit mai mult decât li s-a facturat.</td><td>De știut: avans sau factură neemisă.</td></tr>
+      <tr><td>Note nevalidate</td><td>Note contabile din lună încă nevalidate în Saga.</td><td>De știut.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Controalele care nu se potrivesc firmei (de exemplu, casa la o firmă fără casă) apar jos, la „Nu se aplică”.
+    Lista „Azi” verifică luna trecută sau, la o firmă fără înregistrări atât de recente, ultima ei lună cu înregistrări.</p>
+</section>
+
+<section id="balance" class="card guide-section">
+  <div class="guide-head"><h2>Balanță și fișe</h2><a class="open" data-page="/balance.html">Deschide pagina →</a></div>
+  <p>Balanța de verificare, cu aceleași coloane ca în Saga, și fișa oricărui cont.</p>
+  <figure data-shot="balance" data-caption="Balanța de verificare."></figure>
+  <h3>Cum o folosești</h3>
+  <ul>
+    <li>Alege perioada; caută un cont după număr sau denumire. Click pe un rând deschide fișa contului.</li>
+    <li>În fișă poți schimba intervalul (De la / Până la) și o poți descărca în Excel. Rândurile estompate sunt note nevalidate.</li>
+  </ul>
+  <figure data-shot="ledger" data-caption="Fișa unui cont de bancă."></figure>
+  <h3>Cum se calculează</h3>
+  <ul>
+    <li><strong>Sume precedente</strong> = soldul de la 1 ianuarie + rulajele de la 1 ianuarie până înainte de perioadă. Soldul de la 1 ianuarie e calculat din toate înregistrările anilor trecuți, compensat pe cont sintetic, exact ca în Saga.</li>
+    <li><strong>Rulaje perioadă</strong> = debitul și creditul din perioada aleasă.</li>
+    <li><strong>Sume totale</strong> = sume precedente + rulaje.</li>
+    <li><strong>Solduri finale</strong> = diferența dintre totalul debit și credit, pe partea mai mare.</li>
+    <li>Analiticele (5121.01) sunt adunate în sinteticul lor (5121). Verificat coloană cu coloană față de balanța din Saga.</li>
+  </ul>
+</section>
+
+<section id="indicatori" class="card guide-section">
+  <h2>Indicatorii și pragurile lor</h2>
+  <p>Toți indicatorii de pe <a href="#overview">Prezentare</a>, cu formula și pragurile după care primesc o stare.
+    Lista e citită direct din catalogul pe care îl folosește aplicația, deci e mereu la zi.</p>
+  <div id="indicator-table"><div class="skeleton" style="height:200px"></div></div>
+</section>
+
+<section id="alerte" class="card guide-section">
+  <h2>Alerte și lista „Azi”</h2>
+  <p>Aceleași reguli dau lista „Azi” de pe Dashboard, sarcinile unei firme și numerele din meniu.</p>
+  <table class="guide-table">
+    <thead><tr><th>Sarcină</th><th>Când apare</th><th>Urgență</th></tr></thead>
+    <tbody>
+      <tr><td>Declarație lipsă</td><td>Termenul a trecut și declarația nu e generată în Saga.</td><td>Urgent</td></tr>
+      <tr><td>Declarație aproape de termen</td><td>Termenul e în următoarele <span data-setting="declarationSoonDays"></span> zile.</td><td>De făcut</td></tr>
+      <tr><td>Facturi noi în SPV</td><td>Facturi din SPV mai noi decât ultima intrare din jurnalul de cumpărări.</td><td>De făcut</td></tr>
+      <tr><td>Facturi din SPV care nu apar în Saga</td><td>Facturi mai vechi decât ultima intrare, negăsite în jurnal.</td><td>De urmărit</td></tr>
+      <tr><td>Clienți care întârzie</td><td>Facturi întârziate peste <span data-setting="clientLateDays"></span> de zile, dacă totalul trece de <span data-setting-lei="clientLateMin"></span>.</td><td>De făcut</td></tr>
+      <tr><td>Închiderea lunii</td><td>Ultima lună încheiată are controale cu „De verificat” sau „Problemă”.</td><td>Urgent dacă are probleme, altfel De făcut</td></tr>
+      <tr><td>Furnizori cu probleme la ANAF</td><td>După verificarea ANAF: inactiv, radiat sau neplătitor de TVA cu TVA pe facturi.</td><td>După caz</td></tr>
+      <tr><td>Date vechi</td><td>Ultima înregistrare e mai veche de <span data-setting="staleAfterDays"></span> de zile.</td><td>De urmărit</td></tr>
+      <tr><td>Backup vechi</td><td>Backup-ul Saga e mai vechi de <span data-setting="oldBackupAfterDays"></span> de zile.</td><td>De urmărit</td></tr>
+    </tbody>
+  </table>
+  <p>Pe pagina Prezentare mai apar alerte din indicatori (de exemplu lichiditate sub prag) și pierderea pe ultima lună.</p>
+</section>
+
+<section id="termeni" class="card guide-section">
+  <h2>Termeni explicați</h2>
+  <p>Aceleași explicații ca la butoanele „?” din aplicație.</p>
+  <dl id="glossary" class="glossary"></dl>
+</section>
+
+<section id="limite" class="card guide-section">
+  <h2>Ce nu știe aplicația</h2>
+  <ul>
+    <li><strong>Ce nu e în backup.</strong> Tot ce s-a introdus în Saga după ultimul backup.</li>
+    <li><strong>Ce nu e în Saga.</strong> Declarații depuse din alt program, plăți făcute dar neînregistrate, extrase bancare neintroduse.</li>
+    <li><strong>Plățile fără legătură cu factura.</strong> Dacă o plată e înregistrată prin notă contabilă, Saga (și deci aplicația) crede că factura e încă neachitată.</li>
+    <li><strong>De ce a fost făcută o înregistrare.</strong> Aplicația vede conturi și sume, nu intenția: un „De verificat” poate fi corect la o firmă anume. De aceea controalele explică ce au găsit, nu „repară” nimic.</li>
+    <li><strong>Datele despre angajați.</strong> Nu sunt citite date personale (CNP, salarii pe persoană); doar totalurile din conturi.</li>
+  </ul>
+</section>
+
+<section id="capturi" class="card guide-section">
+  <h2>Capturile din ghid</h2>
+  <p>Capturile de ecran din acest ghid arată firme reale, așa că sunt făcute doar pe acest calculator și nu pleacă nicăieri.
+    Ca să le refaci (după o actualizare a aplicației sau ca să arate altă firmă), în folderul aplicației rulează:</p>
+  <pre>npm run guide:shots           (prima firmă)
+npm run guide:shots -- 0005   (firma 0005)</pre>
+  <p class="muted" id="shots-state"></p>
+</section>
+
+      </article>
+    </div>
+  </main>
+  <script type="module" src="/js/guide.js"></script>
+</body>
+</html>

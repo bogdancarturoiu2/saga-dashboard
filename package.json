@@ -1,0 +1,22 @@
+{
+  "name": "saga-dashboard",
+  "version": "0.1.0",
+  "description": "Management dashboard for accounting firms: imports Saga C (desktop) data and shows balances, P&L and indicators.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js",
+    "import": ".venv\\Scripts\\python.exe importer/import_firm.py",
+    "import:all": ".venv\\Scripts\\python.exe importer/import_firm.py --all",
+    "guide:shots": "node scripts/guide-screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

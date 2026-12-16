@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Închiderea lunii – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <label>Luna
+          <select id="month"></select>
+        </label>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Închiderea lunii</h1>
+        <p class="muted" style="margin:4px 0 0">Greșelile căutate de obicei de mână înainte de închiderea unei luni, verificate automat din jurnalul Saga.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <section id="health" class="card health" aria-label="Rezumat">
+      <div class="skeleton" style="height: 64px"></div>
+    </section>
+
+    <div id="checks" class="check-list">
+      <div class="card skeleton" style="height: 90px"></div>
+      <div class="card skeleton" style="height: 90px"></div>
+      <div class="card skeleton" style="height: 90px"></div>
+    </div>
+
+    <details id="na-box" class="card na-box" hidden>
+      <summary id="na-summary">Nu se aplică</summary>
+      <div id="na-list"></div>
+    </details>
+
+    <p class="muted fine-print">Sumele de sub 10 lei rămase pe conturile de clarificat sunt ignorate: sunt de obicei rotunjiri.
+      Controalele citesc doar datele; nu modifică nimic în Saga.</p>
+  </main>
+  <script type="module" src="/js/close.js"></script>
+</body>
+</html>

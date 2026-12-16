@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noutăți – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>Noutăți</h1>
+        <p class="muted" style="margin:4px 0 0">Ce s-a schimbat în legislație, la ANAF și în aplicație, explicat pe scurt: ce s-a schimbat, de când și ce ai de făcut.</p>
+      </div>
+      <div class="filters no-print">
+        <button id="read-all" type="button">Marchează toate ca citite</button>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div class="table-toolbar news-toolbar">
+      <div id="tags" class="segmented" role="group" aria-label="Subiect"></div>
+      <label class="check"><input type="checkbox" id="unread-only"> Doar necitite</label>
+    </div>
+
+    <div id="news" class="news-list">
+      <div class="card skeleton" style="height: 160px"></div>
+      <div class="card skeleton" style="height: 160px"></div>
+    </div>
+
+    <p class="muted fine-print">Noutățile sunt scrise de noi din surse publice (ANAF, Ministerul Finanțelor, presa de specialitate), cu linkuri la sursă.
+      Pentru textul exact al legii, verifică sursa. Ce ai citit se ține minte în acest browser.</p>
+  </main>
+  <script type="module" src="/js/news.js"></script>
+</body>
+</html>

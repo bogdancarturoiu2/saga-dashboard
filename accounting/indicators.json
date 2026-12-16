@@ -1,0 +1,594 @@
+{
+  "_about": "Indicator catalog. Adding an indicator = adding an entry here, not code. Money thresholds are in lei. Formula types are listed at the top of indicators.js. Entries with hidden: true are helper values for other indicators. Order matters: an indicator can only use values computed before it.",
+  "indicators": [
+    {
+      "id": "stocks",
+      "formula": {
+        "type": "balances",
+        "side": "debit",
+        "prefixes": [
+          "3"
+        ]
+      },
+      "name": "stocks",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "current_assets",
+      "formula": {
+        "type": "balances",
+        "side": "debit",
+        "prefixes": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "name": "current_assets",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "current_liabilities",
+      "formula": {
+        "type": "balances",
+        "side": "credit",
+        "prefixes": [
+          "4",
+          "519"
+        ]
+      },
+      "name": "current_liabilities",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "fixed_assets",
+      "formula": {
+        "type": "balance",
+        "side": "debit",
+        "prefixes": [
+          "2"
+        ]
+      },
+      "name": "fixed_assets",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "long_debt",
+      "formula": {
+        "type": "balances",
+        "side": "credit",
+        "prefixes": [
+          "16"
+        ]
+      },
+      "name": "long_debt",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "total_assets",
+      "formula": {
+        "type": "sum",
+        "terms": [
+          "fixed_assets",
+          "current_assets"
+        ]
+      },
+      "name": "total_assets",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "total_liabilities",
+      "formula": {
+        "type": "sum",
+        "terms": [
+          "current_liabilities",
+          "long_debt"
+        ]
+      },
+      "name": "total_liabilities",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "quick_assets",
+      "formula": {
+        "type": "sum",
+        "terms": [
+          "current_assets",
+          "-stocks"
+        ]
+      },
+      "name": "quick_assets",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "goods_sales",
+      "formula": {
+        "type": "flow",
+        "side": "credit",
+        "prefixes": [
+          "707"
+        ]
+      },
+      "name": "goods_sales",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "goods_cost",
+      "formula": {
+        "type": "flow",
+        "side": "debit",
+        "prefixes": [
+          "607"
+        ]
+      },
+      "name": "goods_cost",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "gross_profit",
+      "formula": {
+        "type": "sum",
+        "terms": [
+          "goods_sales",
+          "-goods_cost"
+        ]
+      },
+      "name": "gross_profit",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "salaries",
+      "formula": {
+        "type": "flow",
+        "side": "debit",
+        "prefixes": [
+          "641",
+          "642",
+          "643",
+          "644",
+          "645",
+          "646"
+        ]
+      },
+      "name": "salaries",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "purchases",
+      "formula": {
+        "type": "flow",
+        "side": "credit",
+        "prefixes": [
+          "401",
+          "404"
+        ]
+      },
+      "name": "purchases",
+      "unit": "RON",
+      "hidden": true,
+      "definition": ""
+    },
+    {
+      "id": "turnover",
+      "name": "Cifra de afaceri (de la începutul anului)",
+      "unit": "RON",
+      "formula": {
+        "type": "pnl",
+        "field": "turnover"
+      },
+      "definition": "Veniturile din vânzări (conturile 70x) de la 1 ianuarie până la sfârșitul lunii alese, fără TVA.",
+      "group": "Vânzări și profit"
+    },
+    {
+      "id": "turnover_12m",
+      "group": "Vânzări și profit",
+      "name": "Cifra de afaceri (ultimele 12 luni)",
+      "unit": "RON",
+      "formula": {
+        "type": "pnl",
+        "field": "turnover",
+        "window": "12m"
+      },
+      "definition": "Vânzările (conturile 70x) din ultimele 12 luni, fără TVA. Spre deosebire de cifra „de la începutul anului”, nu pornește de la zero în ianuarie, așa că arată mereu mărimea reală a firmei."
+    },
+    {
+      "id": "profit",
+      "name": "Profit / pierdere (de la începutul anului)",
+      "unit": "RON",
+      "formula": {
+        "type": "pnl",
+        "field": "profit"
+      },
+      "definition": "Toate veniturile (clasa 7) minus toate cheltuielile (clasa 6), de la 1 ianuarie. Înainte de impozitul pe profit, dacă acesta nu a fost încă înregistrat.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Firma are pierdere în acest an. Verifică ce cheltuieli au crescut față de venituri."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Firma are profit în acest an."
+      },
+      "group": "Vânzări și profit"
+    },
+    {
+      "id": "net_margin",
+      "name": "Marja netă",
+      "unit": "%",
+      "formula": {
+        "type": "ratio",
+        "numerator": "profit",
+        "denominator": "turnover"
+      },
+      "definition": "Cât rămâne profit din fiecare 100 lei vânduți.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Vânzările nu acoperă cheltuielile."
+        },
+        {
+          "op": "<",
+          "value": 5,
+          "level": "warning",
+          "advice": "Marjă mică: o scădere a vânzărilor poate duce rapid la pierdere."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Marjă sănătoasă."
+      },
+      "group": "Vânzări și profit"
+    },
+    {
+      "id": "gross_margin",
+      "group": "Vânzări și profit",
+      "name": "Marja comercială (mărfuri)",
+      "unit": "%",
+      "formula": {
+        "type": "ratio",
+        "numerator": "gross_profit",
+        "denominator": "goods_sales"
+      },
+      "definition": "Din fiecare 100 lei încasați pe mărfuri, cât rămâne după prețul de achiziție: (vânzări de mărfuri 707 − costul mărfurilor vândute 607) / vânzări de mărfuri. De la începutul anului.",
+      "nullAdvice": "Firma nu a vândut mărfuri (contul 707) anul acesta: indicatorul nu se aplică.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Mărfurile se vând sub prețul de achiziție."
+        },
+        {
+          "op": "<",
+          "value": 10,
+          "level": "warning",
+          "advice": "Adaos mic: cheltuielile firmei se acoperă greu din ce rămâne."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Adaos comercial sănătos."
+      }
+    },
+    {
+      "id": "salary_share",
+      "group": "Vânzări și profit",
+      "name": "Salarii din cifra de afaceri",
+      "unit": "%",
+      "formula": {
+        "type": "ratio",
+        "numerator": "salaries",
+        "denominator": "turnover"
+      },
+      "definition": "Cât din vânzări merge pe salarii și contribuții (conturile 641–646), de la începutul anului. Depinde mult de domeniu: e mare la servicii, mic la comerț.",
+      "rules": [
+        {
+          "op": ">",
+          "value": 70,
+          "level": "warning",
+          "advice": "Salariile consumă cea mai mare parte din vânzări: puțin rămâne pentru restul cheltuielilor."
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "name": "Disponibil în bănci",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "debit",
+        "prefixes": [
+          "512"
+        ]
+      },
+      "definition": "Soldul conturilor bancare (5121 lei, 5124 valută) la sfârșitul lunii.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Sold bancar negativ: firma folosește descoperit de cont."
+        }
+      ],
+      "group": "Bani și lichiditate"
+    },
+    {
+      "id": "cash",
+      "name": "Numerar în casă",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "debit",
+        "prefixes": [
+          "531"
+        ]
+      },
+      "definition": "Banii din casieria firmei (5311 lei, 5314 valută).",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Sold de casă negativ: imposibil în realitate, verifică înregistrările de casă."
+        }
+      ],
+      "group": "Bani și lichiditate"
+    },
+    {
+      "id": "current_liquidity",
+      "group": "Bani și lichiditate",
+      "name": "Lichiditate curentă",
+      "unit": "x",
+      "formula": {
+        "type": "ratio",
+        "numerator": "current_assets",
+        "denominator": "current_liabilities",
+        "scale": 1
+      },
+      "definition": "De câte ori acoperă ce are firma pe termen scurt (stocuri, clienți, bani) datoriile pe termen scurt (furnizori, salarii, taxe, credite sub un an). Peste 1 înseamnă că le poate plăti; în jur de 2 e confortabil.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 1,
+          "level": "bad",
+          "advice": "Datoriile pe termen scurt sunt mai mari decât tot ce poate deveni bani curând."
+        },
+        {
+          "op": "<",
+          "value": 1.2,
+          "level": "warning",
+          "advice": "Acoperire la limită: o întârziere la încasări poate bloca plățile."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Datoriile pe termen scurt sunt acoperite."
+      }
+    },
+    {
+      "id": "quick_liquidity",
+      "group": "Bani și lichiditate",
+      "name": "Lichiditate imediată",
+      "unit": "x",
+      "formula": {
+        "type": "ratio",
+        "numerator": "quick_assets",
+        "denominator": "current_liabilities",
+        "scale": 1
+      },
+      "definition": "Ca lichiditatea curentă, dar fără stocuri, care se vând mai greu: doar clienți și bani. Arată dacă firma își poate plăti datoriile fără să vândă marfa din stoc.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0.5,
+          "level": "bad",
+          "advice": "Fără vânzarea stocurilor, firma nu își poate plăti datoriile curente."
+        },
+        {
+          "op": "<",
+          "value": 0.8,
+          "level": "warning",
+          "advice": "Plata datoriilor depinde în mare parte de vânzarea stocurilor."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Datoriile curente sunt acoperite din bani și încasări."
+      }
+    },
+    {
+      "id": "receivables",
+      "name": "Clienți de încasat",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "debit",
+        "prefixes": [
+          "411"
+        ]
+      },
+      "definition": "Facturile emise și încă neîncasate (contul 411), cu TVA.",
+      "group": "Clienți și furnizori"
+    },
+    {
+      "id": "payables",
+      "name": "Furnizori de plătit",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "credit",
+        "prefixes": [
+          "401",
+          "404"
+        ]
+      },
+      "definition": "Facturile primite și încă neplătite (conturile 401 și 404), cu TVA.",
+      "group": "Clienți și furnizori"
+    },
+    {
+      "id": "collection_days",
+      "name": "Zile de încasare clienți",
+      "unit": "zile",
+      "formula": {
+        "type": "days",
+        "stock": "receivables",
+        "flow": "turnover",
+        "vat": 1.21
+      },
+      "definition": "În medie, după câte zile își încasează firma facturile. Aproximare: soldul clienților raportat la vânzările zilnice cu TVA (cota standard).",
+      "rules": [
+        {
+          "op": ">",
+          "value": 90,
+          "level": "bad",
+          "advice": "Clienții plătesc foarte târziu: banii firmei sunt blocați la ei."
+        },
+        {
+          "op": ">",
+          "value": 60,
+          "level": "warning",
+          "advice": "Încasări lente. Merită urmăriți clienții cu facturi vechi."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Clienții plătesc la timp."
+      },
+      "group": "Clienți și furnizori"
+    },
+    {
+      "id": "payment_days",
+      "group": "Clienți și furnizori",
+      "name": "Zile de plată furnizori",
+      "unit": "zile",
+      "formula": {
+        "type": "days",
+        "stock": "payables",
+        "flow": "purchases"
+      },
+      "definition": "În medie, după câte zile își plătește firma furnizorii. Aproximare: soldul furnizorilor raportat la facturile primite pe zi (cu TVA), de la începutul anului.",
+      "rules": [
+        {
+          "op": ">",
+          "value": 90,
+          "level": "warning",
+          "advice": "Furnizorii sunt plătiți foarte târziu: risc de penalități și de livrări oprite."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Furnizorii sunt plătiți într-un termen obișnuit."
+      }
+    },
+    {
+      "id": "share_capital",
+      "name": "Capital social",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "credit",
+        "prefixes": [
+          "101"
+        ]
+      },
+      "definition": "Capitalul subscris de asociați (contul 101).",
+      "group": "Capital și datorii"
+    },
+    {
+      "id": "equity",
+      "name": "Capitaluri proprii (activ net)",
+      "unit": "RON",
+      "formula": {
+        "type": "balance",
+        "side": "credit",
+        "prefixes": [
+          "10",
+          "11",
+          "12",
+          "6",
+          "7"
+        ]
+      },
+      "definition": "Ce aparține asociaților: capital, rezerve, rezultat reportat și rezultatul curent. Este practic activul net al firmei: tot ce are minus tot ce datorează. Conturile 6 și 7 sunt incluse ca să prindem și rezultatul lunilor încă neînchise în 121.",
+      "rules": [
+        {
+          "op": "<",
+          "value": 0,
+          "level": "bad",
+          "advice": "Capitaluri proprii negative: datoriile depășesc activele."
+        },
+        {
+          "op": "<",
+          "ref": "share_capital",
+          "factor": 0.5,
+          "level": "warning",
+          "advice": "Activul net este sub jumătate din capitalul social. Legea societăților cere în acest caz măsuri din partea asociaților."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Capitaluri proprii pozitive."
+      },
+      "group": "Capital și datorii"
+    },
+    {
+      "id": "debt_ratio",
+      "group": "Capital și datorii",
+      "name": "Grad de îndatorare",
+      "unit": "%",
+      "formula": {
+        "type": "ratio",
+        "numerator": "total_liabilities",
+        "denominator": "total_assets"
+      },
+      "definition": "Cât din tot ce are firma (imobilizări, stocuri, clienți, bani) este finanțat din datorii (furnizori, salarii, taxe, credite). Restul până la 100% este al asociaților.",
+      "rules": [
+        {
+          "op": ">",
+          "value": 100,
+          "level": "bad",
+          "advice": "Datoriile depășesc tot ce are firma."
+        },
+        {
+          "op": ">",
+          "value": 70,
+          "level": "warning",
+          "advice": "Firma lucrează mai mult pe banii altora decât pe ai ei."
+        }
+      ],
+      "fallback": {
+        "level": "good",
+        "advice": "Îndatorare rezonabilă."
+      }
+    }
+  ]
+}

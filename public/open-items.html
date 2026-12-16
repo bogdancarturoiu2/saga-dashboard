@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scadențe – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Partea">
+          <button type="button" data-side="receivables" aria-pressed="true">De încasat</button>
+          <button type="button" data-side="payables" aria-pressed="false">De plătit</button>
+        </div>
+        <span id="period"></span>
+        <label id="by-wrap" hidden>După
+          <select id="by">
+            <option value="due">scadență</option>
+            <option value="date">data facturii</option>
+          </select>
+        </label>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Scadențe și restanțe</h1>
+        <p id="subtitle" class="muted" style="margin:4px 0 0"></p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="reconciliation"></div>
+
+    <div id="buckets" class="aging"></div>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <div class="filters">
+          <div class="segmented" role="group" aria-label="Mod de afișare">
+            <button type="button" data-view="partners" aria-pressed="true">Pe parteneri</button>
+            <button type="button" data-view="items" aria-pressed="false">Pe facturi</button>
+          </div>
+          <span id="active-filters" class="filters"></span>
+        </div>
+        <div class="filters">
+          <label><span class="sr-only">Caută</span>
+            <input type="search" id="search" placeholder="Partener, CUI sau număr…">
+          </label>
+          <button type="button" id="export">Excel</button>
+        </div>
+      </div>
+      <div id="table" class="table-wrap"></div>
+    </div>
+  </main>
+  <script type="module" src="/js/open-items.js"></script>
+</body>
+</html>

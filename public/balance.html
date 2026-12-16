@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balanță – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <span id="period"></span>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Balanța de verificare</h1>
+        <p class="muted" style="margin:4px 0 0">Aceleași coloane ca în Saga. Click pe un cont pentru fișa lui.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <h2 id="bal-title"></h2>
+        <div class="filters">
+          <label><span class="sr-only">Caută cont</span>
+            <input type="search" id="bal-search" placeholder="Caută cont sau denumire…">
+          </label>
+          <button type="button" id="bal-export">Excel</button>
+        </div>
+      </div>
+      <p id="bal-status" class="status" aria-live="polite" style="margin:12px 16px"></p>
+      <div id="balance" class="table-wrap"></div>
+    </div>
+  </main>
+  <script type="module" src="/js/balance.js"></script>
+</body>
+</html>

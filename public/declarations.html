@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Declarații – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters"></div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Declarații</h1>
+        <p class="muted" style="margin:4px 0 0">Ultimele 12 luni. Sumele și termenele sunt cele calculate de Saga; click pe sumă pentru detalii.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div class="card table-card"><div id="calendar" class="table-wrap"></div></div>
+
+    <section id="vat-returns" aria-labelledby="vat-title" style="margin-top:28px">
+      <div class="section-head">
+        <div>
+          <h2 id="vat-title">Decontul de TVA (D300) față de contabilitate</h2>
+          <p>Fiecare D300 generat în Saga, comparat cu rulajele conturilor 4427, 4426, 4423 și 4424 din aceeași perioadă.
+            Diferențele de până la 5 lei sunt rotunjiri (D300 are doar lei întregi).</p>
+        </div>
+        <div id="vat-filter" class="segmented no-print" role="group" aria-label="Arată"></div>
+      </div>
+      <div class="card table-card"><div id="vat-table" class="table-wrap"><div class="skeleton" style="height:160px;margin:16px"></div></div></div>
+      <p class="muted fine-print">Contabilitatea e referința: include TVA devenită exigibilă la încasare (4428 → 4427) și corecțiile prin note,
+        pe care jurnalele perioadei nu le arată. Când jurnalul diferă de D300, apare ca notă, nu ca problemă.</p>
+    </section>
+  </main>
+  <script type="module" src="/js/declarations.js"></script>
+</body>
+</html>

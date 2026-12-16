@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash-flow estimat – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Orizont">
+          <button type="button" data-days="30" aria-pressed="false">30 de zile</button>
+          <button type="button" data-days="60" aria-pressed="false">60 de zile</button>
+          <button type="button" data-days="90" aria-pressed="true">90 de zile</button>
+        </div>
+        <label class="check"><input type="checkbox" id="late-clients"> Restanțele clienților se încasează azi</label>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Cash-flow estimat</h1>
+        <p class="muted" style="margin:4px 0 0">Cât ar fi în bancă și în casă în fiecare zi, dacă facturile neachitate din Saga se încasează și se plătesc la scadență.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="notes"></div>
+
+    <div id="summary" class="stat-row cash-stats" style="margin-bottom:16px"></div>
+
+    <div class="card chart-card" style="margin-bottom:16px">
+      <div class="chart-head">
+        <h2 id="chart-title">Sold estimat</h2>
+        <span class="muted" id="chart-note"></span>
+      </div>
+      <div id="chart"></div>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <h2>Ce intră și ce iese</h2>
+        <div class="filters">
+          <div class="segmented" role="group" aria-label="Arată">
+            <button type="button" data-show="all" aria-pressed="true">Toate</button>
+            <button type="button" data-show="in" aria-pressed="false">Încasări</button>
+            <button type="button" data-show="out" aria-pressed="false">Plăți</button>
+          </div>
+          <button type="button" id="export">Excel</button>
+        </div>
+      </div>
+      <div id="table" class="table-wrap"></div>
+    </div>
+
+    <p class="muted fine-print">Nu sunt incluse: salariile și chiriile încă neînregistrate, TVA-ul de plată din D300 și taxele cu termen trecut,
+      despre care nu știm din Saga dacă au fost plătite.</p>
+  </main>
+  <script type="module" src="/js/cash.js"></script>
+</body>
+</html>

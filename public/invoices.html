@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facturi primite (SPV) – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters"></div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Facturi primite (SPV)</h1>
+        <p class="muted" style="margin:4px 0 0">Din SPV (e-Factura), așa cum le-a descărcat Saga. PDF-urile pe care Saga nu le are
+          sunt generate de convertorul public ANAF la primul click (câteva secunde), apoi rămân salvate local.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="summary" class="drawer-summary invoice-summary"></div>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <div class="filters">
+          <div class="segmented" role="group" aria-label="Stare în Saga">
+            <button type="button" data-status="" aria-pressed="true">Toate</button>
+            <button type="button" data-status="missing" aria-pressed="false">Nu sunt în Saga</button>
+            <button type="button" data-status="new" aria-pressed="false">De introdus</button>
+            <button type="button" data-status="probable" aria-pressed="false">De confirmat</button>
+          </div>
+          <label>De la <input type="date" id="from"></label>
+          <label>Până la <input type="date" id="to"></label>
+          <button type="button" id="export">Excel</button>
+        </div>
+        <label class="filters"><span class="sr-only">Caută factură</span>
+          <input type="search" id="search" placeholder="Furnizor, CUI sau număr…">
+        </label>
+      </div>
+      <div id="invoices" class="table-wrap"></div>
+      <p class="more"><button type="button" id="more" hidden>Arată mai multe</button></p>
+    </div>
+  </main>
+  <script type="module" src="/js/invoices.js"></script>
+</body>
+</html>

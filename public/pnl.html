@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit și pierdere – Saga Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app">
+  <aside id="sidebar" class="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div id="topbar-firm" class="topbar-firm"></div>
+      <div class="filters">
+        <label>Anul
+          <select id="year"></select>
+        </label>
+        <button id="export" type="button">Excel</button>
+        <button id="print" type="button">Printează / PDF</button>
+      </div>
+    </header>
+    <div class="page-head">
+      <div>
+        <h1>Profit și pierdere</h1>
+        <p class="muted" id="subtitle" style="margin:4px 0 0">Venituri și cheltuieli pe luni, cont cu cont, comparate cu anul trecut.</p>
+      </div>
+    </div>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="summary" class="stat-row" style="margin-bottom:16px">
+      <div class="card skeleton" style="height:110px"></div><div class="card skeleton" style="height:110px"></div>
+      <div class="card skeleton" style="height:110px"></div><div class="card skeleton" style="height:110px"></div>
+    </div>
+
+    <section class="card" aria-labelledby="chart-title">
+      <div class="chart-head">
+        <div class="section-head" style="margin:0">
+          <div>
+            <h2 id="chart-title">Rezultatul pe luni</h2>
+            <p>Bara arată luna, linia arată totalul adunat de la 1 ianuarie.</p>
+          </div>
+        </div>
+        <div class="legend">
+          <span style="--swatch: var(--series-1)">Profit în lună</span>
+          <span style="--swatch: var(--series-2)">Pierdere în lună</span>
+          <span class="legend-line">Cumulat de la 1 ian.</span>
+        </div>
+      </div>
+      <div id="chart"><div class="skeleton" style="height: 260px"></div></div>
+    </section>
+
+    <section aria-labelledby="table-title">
+      <div class="section-head">
+        <div>
+          <h2 id="table-title">Contul de profit și pierdere</h2>
+          <p>Apasă pe o grupă ca să vezi conturile ei; apasă pe o sumă ca să vezi fișa contului pe luna aceea.</p>
+        </div>
+        <button type="button" id="expand" class="no-print" aria-pressed="false">Deschide toate grupele</button>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap pnl-wrap">
+          <table class="pnl-table" id="pnl-table">
+            <thead id="pnl-head"></thead>
+            <tbody><tr><td><div class="skeleton" style="height: 300px"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="muted fine-print">Notele de închidere a lunii (în contul 121) nu sunt numărate: altfel fiecare lună închisă ar ieși zero.
+        Rezultatul este înainte de închiderea anului și se potrivește cu ce trece Saga în 121.</p>
+    </section>
+  </main>
+  <script type="module" src="/js/pnl.js"></script>
+</body>
+</html>
