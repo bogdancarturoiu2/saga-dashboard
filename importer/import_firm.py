@@ -29,6 +29,9 @@ from firebird.driver import connect, driver_config
 # (e.g. mum's) without editing code.
 SAGA_DIR = Path(os.environ.get("SAGA_DIR", r"C:\SAGA C.3.0"))
 FIREBIRD_DIR = Path(os.environ.get("FIREBIRD_DIR", r"C:\Program Files\Firebird\Firebird30_Saga"))
+# Only for a Saga that keeps its e-Factura downloads outside its own folder;
+# otherwise the folder is found by find_efactura_dir().
+EFACTURA_DIR = Path(os.environ["EFACTURA_DIR"]) if os.environ.get("EFACTURA_DIR") else None
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 PRIVATE_DIR = PROJECT_DIR / "data-private"
@@ -290,13 +293,35 @@ def parse_invoice(path: Path) -> dict:
     }
 
 
-def read_received_invoices(registry: dict) -> dict:
-    """{firm_code: [invoice rows]} from every FacturiPrimite folder."""
-    base = SAGA_DIR / "e-Factura"
+def find_efactura_dir():
+    """Saga's folder of invoices downloaded from SPV, or None.
+
+    Its name differs between Saga installs ("e-Factura", "e-Facturi"), so it is
+    recognised by its layout, <firm>/<month>/FacturiPrimite, not by its name.
+    """
+    if EFACTURA_DIR:
+        return EFACTURA_DIR if EFACTURA_DIR.is_dir() else None
+    if not SAGA_DIR.is_dir():
+        return None
+    # Folders named like "e-Fact..." first: usually the first one tried is it.
+    folders = sorted((p for p in SAGA_DIR.iterdir() if p.is_dir()),
+                     key=lambda p: (not p.name.lower().startswith("e-fact"), p.name.lower()))
+    return next((p for p in folders if next(p.glob("*/*/FacturiPrimite"), None)), None)
+
+
+def save_install_info(facts: dict) -> None:
+    con = open_sqlite()
+    try:
+        with con:
+            con.executemany("INSERT OR REPLACE INTO install_info (key, value) VALUES (?, ?)", facts.items())
+    finally:
+        con.close()
+
+
+def read_received_invoices(registry: dict, base: Path) -> dict:
+    """{firm_code: [invoice rows]} from every FacturiPrimite folder under base."""
     by_cui = {plain_cui(info.get("cui")): code for code, info in registry.items() if info.get("cui")}
     result, skipped = {}, 0
-    if not base.is_dir():
-        return result
     for xml_path in base.glob("*/*/FacturiPrimite/**/*.xml"):
         try:
             inv = parse_invoice(xml_path)
@@ -508,11 +533,20 @@ def main(args: list) -> int:
     # Each firm in its own transaction: one broken backup must not stop the others.
     failed = [code for code in codes if import_firm(code, registry.get(code, {})) != 0]
 
-    invoices = read_received_invoices(registry)
+    efactura = find_efactura_dir()
+    searched = EFACTURA_DIR or SAGA_DIR
+    # The web app reads the folder from here, so it opens the same files the
+    # invoice rows below point to (their paths are relative to this folder).
+    save_install_info({"efactura_dir": str(efactura) if efactura else "", "efactura_searched": str(searched)})
+    invoices = read_received_invoices(registry, efactura) if efactura else {}
     for code in codes:
         if code not in failed:
             write_invoices(code, invoices.get(code, []))
-    print(f"Invoices: {sum(len(invoices.get(c, [])) for c in codes)} received e-Factura invoices indexed")
+    if efactura:
+        print(f"Invoices: {sum(len(invoices.get(c, [])) for c in codes)} received e-Factura invoices indexed from {efactura}")
+    else:
+        print(f"Invoices: no e-Factura folder (<firm>\\<month>\\FacturiPrimite) found in {searched}; "
+              "set EFACTURA_DIR if Saga saves them elsewhere")
     print(f"Done: {len(codes) - len(failed)} of {len(codes)} firms imported"
           + (f", failed: {', '.join(failed)}" if failed else ""))
     return 1 if failed else 0

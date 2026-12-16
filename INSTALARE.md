@@ -74,6 +74,7 @@ Le punem ca teste, iar aplicația nu mai are voie să greșească acolo.
 | `winget` nu e recunoscut | Windows mai vechi, fără App Installer. | Instalează „App Installer” din Microsoft Store, sau urmează instalarea manuală de mai jos. |
 | `No Saga backups found in ...\salv_bd\0001` | Firma nu are backup. | Fă backup din Saga pentru firma aceea. |
 | Eroare despre `fbclient.dll` sau `gfix.exe` | Firebird-ul Saga e în alt folder. | Rulează din nou installer-ul și alege folderul cu `gfix.exe`. |
+| Pagina Facturi spune „Nu găsesc folderul în care Saga salvează facturile” | Saga ține facturile din SPV în afara folderului Saga, sau în altă structură decât `<firmă>\<lună>\FacturiPrimite`. | Găsește folderul cu facturile (`.xml`), apoi în PowerShell: `setx EFACTURA_DIR "D:\cale\catre\folder"`, repornește calculatorul și apasă „Actualizează din Saga”. |
 | Iconița nu deschide nimic | Serverul nu a pornit. | Uită-te în `C:\saga-dashboard\data-private\server-errors.log`. |
 | `Could not start on port 3000` | Alt program ocupă portul. | `setx PORT 3001`, repornește calculatorul și deschide `http://localhost:3001`. |
 | Pagina spune „no data yet” | Nu s-a făcut încă importul. | Butonul „Actualizează din Saga” de pe Dashboard. |

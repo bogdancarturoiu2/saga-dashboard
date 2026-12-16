@@ -11,7 +11,9 @@ const local = (path) => fileURLToPath(new URL(path, import.meta.url));
 export function localOptions() {
   return {
     invoices: {
-      efacturaDir: `${process.env.SAGA_DIR || 'C:\\SAGA C.3.0'}\\e-Factura`,
+      // Only for a database imported before the importer recorded where it found
+      // Saga's e-Factura folder (see routes/invoices.js); new imports store it.
+      legacyEfacturaDir: `${process.env.SAGA_DIR || 'C:\\SAGA C.3.0'}\\e-Factura`,
       cacheDir: local('./data-private/efactura-pdf'),
       convert: anafConvert,
     },

@@ -27,7 +27,26 @@ const COLUMNS = `id, number, issue_date AS issueDate, due_date AS dueDate, type_
   supplier_name AS supplierName, supplier_cui AS supplierCui, net, vat, total,
   xml_path AS xmlPath, zip_path AS zipPath, pdf_path AS pdfPath`;
 
-export function addInvoiceRoutes(router, db, { efacturaDir, cacheDir, convert }) {
+export function addInvoiceRoutes(router, db, { legacyEfacturaDir = null, cacheDir, convert }) {
+  // Saga's e-Factura folder as the importer found it: its name differs between
+  // installs, so only the importer looks for it, and the stored invoice paths
+  // are relative to exactly that folder. Read on each request, because an
+  // import can run while the server is up.
+  const folderInfo = () => {
+    const hasTable = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'install_info'").get();
+    const facts = Object.fromEntries((hasTable ? db.prepare('SELECT key, value FROM install_info').all() : [])
+      .map((r) => [r.key, r.value]));
+    // A database imported before the importer recorded the folder: that
+    // importer always read SAGA_DIR\e-Factura, so its rows point there.
+    if (!('efactura_dir' in facts)) return { folder: legacyEfacturaDir, searchedIn: null, known: false };
+    return { folder: facts.efactura_dir || null, searchedIn: facts.efactura_searched ?? null, known: true };
+  };
+  const efacturaDir = () => {
+    const { folder } = folderInfo();
+    if (!folder) throw new Error('e-Factura folder not found');
+    return folder;
+  };
+
   const find = (firm, id) => {
     if (!/^\d+$/.test(id)) throw new BadRequest('invoice id must be a number');
     return db.prepare(`SELECT ${COLUMNS} FROM invoices WHERE firm_code = ? AND id = ?`).get(firm, Number(id));
@@ -50,20 +69,28 @@ export function addInvoiceRoutes(router, db, { efacturaDir, cacheDir, convert })
     })));
   });
 
+  // Lets the page say "folder not found" instead of showing an empty list.
+  router.get('/:code/invoices/folder', (req, res) => {
+    const { folder, searchedIn, known } = folderInfo();
+    res.json({ known, found: Boolean(folder), folder, searchedIn });
+  });
+
   router.get('/:code/invoices/:id/pdf', async (req, res) => {
     const inv = find(req.params.code, req.params.id);
     if (!inv) return res.status(404).json({ error: 'invoice not found' });
     const name = fileName(inv, 'pdf');
 
-    if (inv.pdfPath) return send(res, req, await readFile(inside(efacturaDir, inv.pdfPath)), name, 'application/pdf');
+    if (inv.pdfPath) return send(res, req, await readFile(inside(efacturaDir(), inv.pdfPath)), name, 'application/pdf');
 
     // Cache key from the file path, not the row id: ids change on every import.
     const cached = path.join(cacheDir, req.params.code, `${createHash('sha1').update(inv.xmlPath).digest('hex')}.pdf`);
     if (existsSync(cached)) return send(res, req, await readFile(cached), name, 'application/pdf');
 
+    // Read outside the try: a missing file is our problem (500), not ANAF's (502).
+    const xml = await readFile(inside(efacturaDir(), inv.xmlPath), 'utf8');
     let pdf;
     try {
-      pdf = await convert(await readFile(inside(efacturaDir, inv.xmlPath), 'utf8'));
+      pdf = await convert(xml);
     } catch (err) {
       return res.status(502).json({ error: `ANAF nu a putut genera PDF-ul: ${err.message}` });
     }
@@ -75,7 +102,7 @@ export function addInvoiceRoutes(router, db, { efacturaDir, cacheDir, convert })
   router.get('/:code/invoices/:id/zip', async (req, res) => {
     const inv = find(req.params.code, req.params.id);
     if (!inv?.zipPath) return res.status(404).json({ error: 'original archive not found' });
-    send(res, req, await readFile(inside(efacturaDir, inv.zipPath)), fileName(inv, 'zip'), 'application/zip');
+    send(res, req, await readFile(inside(efacturaDir(), inv.zipPath)), fileName(inv, 'zip'), 'application/zip');
   });
 }
 

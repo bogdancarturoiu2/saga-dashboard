@@ -1,5 +1,6 @@
 // Received invoices: list, Saga's own PDF, the ANAF conversion (faked here,
-// tests never call ANAF) with its cache, and the path guard.
+// tests never call ANAF) with its cache, the path guard, and the folder the
+// importer found (named e-Facturi here, as on some Saga installs).
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import { createApp } from '../app.js';
 import { FIRM, sample } from './fixtures.js';
 
 const dir = mkdtempSync(path.join(tmpdir(), 'saga-invoices-'));
-const efacturaDir = path.join(dir, 'e-Factura');
+const efacturaDir = path.join(dir, 'e-Facturi');
 const cacheDir = path.join(dir, 'cache');
 let conversions = 0;
 const fakeConvert = async (xml) => {
@@ -21,6 +22,13 @@ const fakeConvert = async (xml) => {
 
 let server;
 let base;
+
+// A server over its own database, for the folder cases.
+async function serve(db, options = {}) {
+  const s = createApp(() => db, { invoices: { cacheDir, convert: fakeConvert, ...options } }).listen(0);
+  await new Promise((resolve) => s.once('listening', resolve));
+  return { url: `http://localhost:${s.address().port}/api/firms/${FIRM}/invoices`, close: () => s.close() };
+}
 before(async () => {
   const supplier = path.join(efacturaDir, 'DEMO', 'Martie2026', 'FacturiPrimite', 'FURNIZOR SRL');
   mkdirSync(supplier, { recursive: true });
@@ -38,8 +46,9 @@ before(async () => {
   insert.run(2, FIRM, 'B/2', '2026-03-05', rel('b.xml'), rel('b.pdf'));
   insert.run(3, FIRM, 'C 3', '2026-03-01', rel('c.xml'), null);
   insert.run(4, FIRM, 'EVIL', '2026-03-01', rel('a.xml'), path.join('..', 'secret.txt'));
+  db.prepare("INSERT INTO install_info VALUES ('efactura_dir', ?), ('efactura_searched', ?)").run(efacturaDir, dir);
 
-  server = createApp(() => db, { invoices: { efacturaDir, cacheDir, convert: fakeConvert } }).listen(0);
+  server = createApp(() => db, { invoices: { cacheDir, convert: fakeConvert } }).listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   base = `http://localhost:${server.address().port}/api/firms/${FIRM}/invoices`;
 });
@@ -88,4 +97,35 @@ test('unknown invoice is 404, bad id is 400', async () => {
   assert.equal((await fetch(`${base}/99/pdf`)).status, 404);
   assert.equal((await fetch(`${base}/abc/pdf`)).status, 400);
   assert.equal((await fetch(`${base}/1/zip`)).status, 404);
+});
+
+test('reports the folder the importer found', async () => {
+  assert.deepEqual(await (await fetch(`${base}/folder`)).json(),
+    { known: true, found: true, folder: efacturaDir, searchedIn: dir });
+});
+
+test('says when the importer found no e-Factura folder', async () => {
+  const db = sample();
+  db.prepare("INSERT INTO install_info VALUES ('efactura_dir', ''), ('efactura_searched', 'D:\\SAGA')").run();
+  const app = await serve(db, { legacyEfacturaDir: efacturaDir });
+  try {
+    assert.deepEqual(await (await fetch(`${app.url}/folder`)).json(), { known: true, found: false, folder: null, searchedIn: 'D:\\SAGA' });
+  } finally {
+    app.close();
+  }
+});
+
+test('a database from an older import still opens files from the old fixed folder', async () => {
+  const db = sample();
+  db.prepare(`INSERT INTO invoices (id, firm_code, number, issue_date, supplier_name, net, vat, total, currency, xml_path, pdf_path)
+              VALUES (1, ?, 'B/2', '2026-03-05', 'FURNIZOR SRL', 1, 0, 1, 'RON', ?, ?)`)
+    .run(FIRM, path.join('DEMO', 'Martie2026', 'FacturiPrimite', 'FURNIZOR SRL', 'b.xml'),
+      path.join('DEMO', 'Martie2026', 'FacturiPrimite', 'FURNIZOR SRL', 'b.pdf'));
+  const app = await serve(db, { legacyEfacturaDir: efacturaDir });
+  try {
+    assert.equal((await (await fetch(`${app.url}/folder`)).json()).known, false);
+    assert.equal(await (await fetch(`${app.url}/1/pdf`)).text(), '%PDF-1.5 saved by Saga');
+  } finally {
+    app.close();
+  }
 });

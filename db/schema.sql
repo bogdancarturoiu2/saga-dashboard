@@ -155,3 +155,12 @@ CREATE TABLE IF NOT EXISTS partners (
   account        TEXT,                  -- the partner's analytic account, e.g. 401.00031
   PRIMARY KEY (firm_code, kind, code)
 );
+
+-- What the importer found on this PC's Saga install, for the web app (which
+-- only reads the database). One row per fact:
+--   efactura_dir       Saga's folder of invoices downloaded from SPV, '' if none was found
+--   efactura_searched  where the importer looked for it (shown when nothing was found)
+CREATE TABLE IF NOT EXISTS install_info (
+  key            TEXT PRIMARY KEY,
+  value          TEXT
+);

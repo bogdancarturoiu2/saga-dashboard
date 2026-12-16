@@ -105,11 +105,19 @@ $('export').addEventListener('click', () => downloadCsv(`facturi-primite-${firm}
 async function start() {
   if (!firm) { $('status').textContent = 'Lipsește firma din adresă (?firm=0001).'; return; }
   try {
-    const [info, list] = await Promise.all([mountShell({ firm, active: 'invoices' }), api(`/api/firms/${firm}/invoices`)]);
+    const [info, list, folder] = await Promise.all([mountShell({ firm, active: 'invoices' }),
+      api(`/api/firms/${firm}/invoices`), api(`/api/firms/${firm}/invoices/folder`)]);
     const name = info?.name || `Firma ${firm}`;
     document.title = `Facturi primite (SPV) – ${name}`;
     invoices = list;
-    if (!list.length) $('status').textContent = 'Saga nu a descărcat nicio factură primită pentru această firmă.';
+    // An empty list has two very different causes: say which one it is.
+    if (folder.known && !folder.found) {
+      $('status').textContent = `Nu găsesc folderul în care Saga salvează facturile din SPV (am căutat în ${folder.searchedIn}). `
+        + 'Cine a instalat aplicația poate indica folderul (EFACTURA_DIR), apoi „Actualizează din Saga”.';
+      $('status').classList.add('error');
+    } else if (!list.length) {
+      $('status').textContent = 'Saga nu a descărcat nicio factură primită pentru această firmă.';
+    }
     render();
   } catch (err) {
     $('status').textContent = `Eroare: ${err.message}`;
