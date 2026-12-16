@@ -14,7 +14,7 @@
 param(
   [switch]$Update,
   [string]$InstallDir = 'C:\saga-dashboard',
-  [string]$Repo = 'OWNER/saga-dashboard',
+  [string]$Repo = 'bogdancarturoiu2/saga-dashboard',
   [string]$Branch = 'main',
   [string]$SourceZip = '',          # install from a local archive instead of GitHub
   [switch]$NoTasks,                 # no logon start, nightly import or shortcut
